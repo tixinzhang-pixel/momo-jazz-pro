@@ -552,15 +552,83 @@ textarea {
 .meter { margin-top: 10px; height: 3px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
 .meter span { display: block; height: 100%; background: var(--brass-2); }
 
-@media (orientation: landscape) and (max-height: 520px) {
-  .stage { flex-direction: row; gap: 18px; padding: 12px 20px; }
-  .beatnum { font-size: 72px; }
-  .stage .letter { font-size: 32px; }
-  .play { width: 58px; height: 58px; }
-  .gate-copy h1, .lib-head h1 { font-size: 26px; }
-}
-@media (min-width: 840px) {
+/* Phone landscape is still a phone. iPhone landscape is often wider than 840px
+   and only ~390px tall, so the desktop column must not apply there. */
+@media (min-width: 840px) and (min-height: 560px) {
   .app { max-width: 480px; margin: 0 auto; box-shadow: 0 0 0 1px var(--line); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .player {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .player .topbar {
+    padding: 2px 12px 0;
+  }
+  .player .now-title h1 { font-size: 18px; line-height: 1.15; }
+  .player .now-title p { margin-top: 0; line-height: 1.2; }
+  .player .back,
+  .player .icon-btn { min-height: 40px; }
+
+  .chart-scroll { padding: 4px 10px; }
+  .paper-meta { padding: 4px 10px 0; line-height: 1.2; }
+  .bar { min-height: 72px; padding: 12px 4px 4px; }
+
+  .dock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 12px;
+    padding: 4px 10px max(4px, var(--safe-b));
+  }
+  .transport { flex: 1 0 100%; gap: 6px; }
+  .play { width: 48px; height: 48px; }
+  .play-mark {
+    border-left-width: 12px;
+    border-top-width: 8px;
+    border-bottom-width: 8px;
+  }
+  .stop-mark { width: 12px; height: 12px; }
+  .step { width: 40px; height: 40px; font-size: 20px; }
+  .readout strong { font-size: 22px; }
+  .repeat-row {
+    flex: 0 1 auto;
+    margin-top: 4px;
+    gap: 6px;
+  }
+  .repeat-value strong { font-size: 20px; }
+  .dock-row {
+    flex: 1 1 auto;
+    margin-top: 4px;
+    justify-content: flex-end;
+  }
+  .dock-hint { flex-basis: 100%; margin-top: 2px; }
+
+  .stage {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    gap: 6px 20px;
+    margin: 4px 10px;
+    padding: 8px 16px;
+  }
+  .stage-kicker { font-size: 26px; }
+  .stage-chords { margin: 0; }
+  .stage .letter { font-size: 44px; }
+  .beatnum { font-size: 104px; }
+  .pips { margin-top: 0; }
+  .stage-meta { margin-top: 0; }
+  .count-overlay { font-size: 72px; }
+  /* The chart fills this short viewport, so the floating peek control
+     would cover the last bar. Park it in the empty header, left of 反馈. */
+  .stage-wrap:has(.chart-scroll) .peek {
+    top: -40px;
+    right: 62px;
+    bottom: auto;
+  }
+  .gate-copy h1, .lib-head h1 { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stage { transition: none; }
